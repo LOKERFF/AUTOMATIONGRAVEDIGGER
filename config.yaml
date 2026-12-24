@@ -1,0 +1,74 @@
+# ============================================================
+# AUTOMATIONGRAVEDIGGER Configuration
+# You can edit this file directly OR use the Streamlit Settings tab.
+# NEVER put API keys or access tokens in this file.
+# Store all secrets in Environment Variables / GitHub Secrets.
+# ============================================================
+
+# Enable or disable each platform
+platforms:
+  instagram: true
+  facebook: true
+  pinterest: true
+
+# Default caption language: "English", "Hindi", or "Hinglish"
+language: "English"
+
+# Default number of hashtags for posts (5 to 10 recommended)
+hashtag_count: 7
+
+# Timezone for scheduling and daily safety limits
+timezone: "Asia/Kolkata"
+
+# Safety switch:
+# true  = prepare image, generate caption, and log exact payload WITHOUT posting
+# false = publish live posts using official APIs
+dry_run: true
+
+# Maximum posts allowed per platform per day (safety limit)
+max_posts_per_day: 5
+
+# Seconds to wait between consecutive live posts
+delay_between_posts_seconds: 60
+
+# Retry delays (in seconds) when a platform request fails (up to 3 retries)
+retry_delays_seconds:
+  - 30
+  - 60
+  - 120
+
+# AI Provider & Model Selector
+# You can switch between different AI providers and models here or in the UI.
+# Supported providers: "gemini", "openai", "groq", "openrouter", "custom"
+# NOTE: Legacy "gemini-2.5-flash" is deprecated in the Gemini API, so the
+# default here uses "gemini-helium" (current fast, token-efficient Gemini model).
+ai:
+  provider: "gemini"
+  model: "gemini-helium"
+  custom_base_url: ""
+  temperature: 0.7
+
+# Kept in sync with ai.model for easy reading by beginners
+gemini_model: "gemini-helium"
+
+# Image processing rules
+image:
+  max_side_px: 1440
+  max_file_size_mb: 8
+  instagram_fit_mode: "pad"        # "pad" (solid background) or "crop" (center-crop)
+  pad_background_hex: "#FFFFFF"    # Solid fill color when padding or converting transparent PNGs
+  jpeg_quality_start: 92
+
+# Pinterest defaults (board_id can also come from PINTEREST_BOARD_ID secret)
+pinterest:
+  default_board_id: ""
+  saved_boards: []
+  # Example:
+  # saved_boards:
+  #   - name: "Best Deals"
+  #     id: "123456789012345678"
+
+# Meta Graph API version (easy to update if Meta releases a newer version)
+api_versions:
+  meta_graph: "v21.0"
+  pinterest: "v5"
